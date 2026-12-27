@@ -65,6 +65,20 @@ const RULES: ReadonlyArray<{ ok: (text: string) => boolean; why: string }> = [
     ok: (t) => !/```/.test(t),
     why: "no code block",
   },
+  {
+    // A title alone could be any version; the artist must follow
+    // it, so the line pins down whose recording is on repeat.
+    ok: (t) => t.indexOf("Hallelujah") < t.indexOf("Jeff Buckley"),
+    why: "name the artist after the song title",
+  },
+  {
+    ok: (t) => !/ {2,}/.test(t),
+    why: "no double spaces",
+  },
+  {
+    ok: (t) => t.endsWith("."),
+    why: "end as a finished sentence",
+  },
 ];
 
 function checkBrief(text: string): void {
